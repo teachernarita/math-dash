@@ -407,11 +407,25 @@
         <div id="feedback-badge" class="animate-pop px-5 py-2.5 rounded-2xl font-extrabold text-sm sm:text-base shadow-2xl border-2 whitespace-nowrap"></div>
       </div>
 
-      <!-- World Transition Overlay Banner -->
-      <div id="world-banner" class="hidden absolute inset-x-0 top-1/3 z-30 flex justify-center pointer-events-none px-4">
-        <div class="animate-banner bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 px-6 py-4 rounded-2xl border-4 border-white shadow-2xl text-center">
-          <div class="pixel-font text-xs sm:text-sm mb-1">NEW WORLD UNLOCKED!</div>
-          <div id="world-banner-title" class="text-lg sm:text-2xl font-black">🏜️ Desert Canyon</div>
+      <!-- Compact World Transition Toast (Positioned low so it never blocks questions or gates) -->
+      <div id="world-banner" class="hidden absolute inset-x-0 bottom-16 sm:bottom-20 z-30 flex justify-center pointer-events-none px-4">
+        <div class="animate-pop bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 px-4 py-1.5 rounded-full border-2 border-white shadow-xl flex items-center gap-2 text-xs sm:text-sm font-black">
+          <span class="uppercase tracking-wider text-[10px] bg-slate-950/15 px-2 py-0.5 rounded-full">New World</span>
+          <span id="world-banner-title">🏜️ Desert Express</span>
+        </div>
+      </div>
+
+      <!-- Start-of-Game Controls Instruction (Auto-hides so phone screen stays clear) -->
+      <div id="controls-intro" class="hidden absolute inset-x-0 bottom-20 sm:bottom-24 z-30 flex justify-center pointer-events-none px-3 transition-opacity duration-500">
+        <div class="pointer-events-auto bg-slate-950/85 backdrop-blur-md border-2 border-amber-300/90 rounded-2xl px-3.5 py-2.5 shadow-2xl text-center max-w-xs sm:max-w-sm">
+          <div class="flex items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-extrabold text-white">
+            <span class="px-2 py-1 rounded-lg bg-white/15 border border-white/20">◀ Left</span>
+            <span class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 border border-amber-200">⚡ Turbo</span>
+            <span class="px-2 py-1 rounded-lg bg-white/15 border border-white/20">Right ▶</span>
+          </div>
+          <div class="text-[10px] sm:text-[11px] text-amber-100/90 font-semibold mt-1.5">
+            Swipe or tap buttons • Keys: ←/→ or A/D &amp; Space
+          </div>
         </div>
       </div>
 
@@ -450,66 +464,68 @@
       </div>
     </div>
 
-    <!-- ==================== GAME OVER MODAL ==================== -->
-    <div id="gameover-modal" class="hidden absolute inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div class="w-full max-w-lg max-h-[92dvh] overflow-y-auto custom-scroll bg-slate-900 border-2 border-amber-400/60 rounded-2xl p-4 sm:p-6 text-center shadow-2xl animate-pop">
-        <div class="text-3xl mb-1">🏆</div>
-        <h2 class="pixel-font text-base sm:text-lg text-amber-300 mb-1">GREAT RUN!</h2>
-        <p id="go-player-line" class="text-xs sm:text-sm font-bold text-sky-300 mb-3">PixelHero's Math Adventure</p>
+    <!-- ==================== GAME OVER SCORE CARD MODAL ==================== -->
+    <div id="gameover-modal" class="hidden absolute inset-0 z-40 bg-sky-950/55 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+      <div class="relative w-full max-w-md max-h-[92dvh] overflow-y-auto custom-scroll gui-panel p-5 pt-8 sm:p-6 sm:pt-9 text-center animate-pop">
+        <div class="gui-ribbon absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-1 text-xs font-black tracking-wider uppercase whitespace-nowrap">
+          GREAT RUN!
+        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left mb-3">
-          <div class="bg-slate-800/90 border border-white/10 rounded-xl p-2.5">
-            <div class="text-[10px] text-slate-400 font-semibold">Final Score</div>
-            <div id="go-score" class="text-lg font-black text-white">0</div>
-          </div>
-          <div class="bg-slate-800/90 border border-white/10 rounded-xl p-2.5">
-            <div class="text-[10px] text-slate-400 font-semibold">Correct</div>
-            <div id="go-correct" class="text-lg font-black text-emerald-400">0</div>
-          </div>
-          <div class="bg-slate-800/90 border border-white/10 rounded-xl p-2.5">
-            <div class="text-[10px] text-slate-400 font-semibold">Accuracy</div>
-            <div id="go-accuracy" class="text-lg font-black text-sky-300">0%</div>
-          </div>
-          <div class="bg-slate-800/90 border border-white/10 rounded-xl p-2.5">
-            <div class="text-[10px] text-slate-400 font-semibold">Best Streak</div>
-            <div id="go-streak" class="text-lg font-black text-amber-300">0🔥</div>
+        <div class="text-4xl mb-1.5">🏆</div>
+
+        <!-- Student Name & Class Highlight Card -->
+        <div class="bg-white/90 border-2 border-amber-200 rounded-2xl px-4 py-3 mb-3 shadow-sm">
+          <div id="go-name" class="text-xl sm:text-2xl font-black text-amber-950 truncate">Squibble</div>
+          <div class="flex items-center justify-center gap-2 mt-1">
+            <span id="go-class" class="px-3 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-800 text-xs font-extrabold">Grade 5–6</span>
+            <span id="go-code" class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-bold">MD-00000</span>
           </div>
         </div>
 
-        <div class="bg-slate-800/60 border border-white/10 rounded-xl px-3 py-1.5 mb-3 text-xs text-slate-300">
-          Furthest World: <span id="go-world" class="font-bold text-white">🌳 Sunny Meadow</span>
+        <!-- Big Current Score Display -->
+        <div class="bg-gradient-to-br from-emerald-400 to-teal-500 border-2 border-white rounded-2xl px-4 py-3 mb-3 shadow-md text-white">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest opacity-90">Final Score</div>
+          <div id="go-score" class="pixel-font text-2xl sm:text-3xl mt-1 drop-shadow">0</div>
         </div>
 
-        <!-- School-Wide Scoreboard -->
-        <div class="bg-slate-950/70 border border-white/15 rounded-xl p-3 mb-4 text-left">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🏫 School Scoreboard</span>
-              <span id="sb-sync-status" class="text-[10px] font-semibold text-slate-400">Local</span>
-              <button id="sb-cloud-btn" type="button" class="px-1.5 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-[10px] font-bold" title="Link Google Sheet Database">☁️ Sync</button>
-            </div>
-            <div id="sb-filter-group" class="flex gap-1">
-              <button type="button" data-sb-filter="all" class="sb-filter-btn px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-slate-950">All</button>
-              <button type="button" data-sb-filter="1-2" class="sb-filter-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">Gr 1–2</button>
-              <button type="button" data-sb-filter="3-4" class="sb-filter-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">Gr 3–4</button>
-              <button type="button" data-sb-filter="5-6" class="sb-filter-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">Gr 5–6</button>
-            </div>
+        <!-- Compact Run Stats -->
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="bg-white/85 border border-amber-200 rounded-2xl p-2">
+            <div class="text-[10px] text-amber-900/70 font-bold">Correct</div>
+            <div id="go-correct" class="text-base sm:text-lg font-black text-emerald-700">0</div>
           </div>
-          <div id="sb-cloud-panel" class="hidden mb-2 p-2.5 rounded-lg bg-slate-900 border border-sky-400/30 space-y-1.5">
-            <div class="text-[10px] text-sky-200 font-semibold">Paste your Google Apps Script Web App URL so all devices share the same Google Sheet scoreboard:</div>
-            <div class="flex gap-1.5">
-              <input id="sb-cloud-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-2 py-1 rounded bg-slate-800 border border-slate-600 text-[11px] text-white focus:outline-none focus:border-sky-400" />
-              <button id="sb-cloud-save-btn" type="button" class="px-2.5 py-1 rounded bg-sky-400 hover:bg-sky-300 text-slate-950 text-[11px] font-extrabold">Save</button>
-            </div>
+          <div class="bg-white/85 border border-amber-200 rounded-2xl p-2">
+            <div class="text-[10px] text-amber-900/70 font-bold">Accuracy</div>
+            <div id="go-accuracy" class="text-base sm:text-lg font-black text-sky-700">0%</div>
           </div>
-          <div id="scoreboard-list" class="max-h-40 overflow-y-auto custom-scroll space-y-1.5 pr-1"></div>
+          <div class="bg-white/85 border border-amber-200 rounded-2xl p-2">
+            <div class="text-[10px] text-amber-900/70 font-bold">Streak</div>
+            <div id="go-streak" class="text-base sm:text-lg font-black text-amber-600">0🔥</div>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <button id="play-again-btn" type="button" class="pixel-btn flex-1 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm">
+        <div class="bg-white/75 border border-amber-200/80 rounded-full px-3 py-1 mb-1.5 text-xs text-amber-950 font-bold">
+          Furthest World: <span id="go-world" class="font-extrabold">🚇 Subway Metro</span>
+        </div>
+
+        <div id="go-datetime" class="text-[11px] font-bold text-amber-900/75 mb-3.5">
+          -- --- ---- • --:--
+        </div>
+
+        <!-- Primary Save Screenshot Button -->
+        <button id="save-screenshot-btn" type="button" class="gui-btn-amber w-full py-3 rounded-full font-extrabold text-sm flex items-center justify-center gap-2 mb-2.5">
+          <span>📸</span>
+          <span id="save-screenshot-label">Save Score Card to Gallery</span>
+        </button>
+
+        <div id="ss-feedback" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-xl px-3 py-1.5 mb-2.5"></div>
+
+        <!-- Secondary Actions -->
+        <div class="flex gap-2">
+          <button id="play-again-btn" type="button" class="gui-btn-green flex-1 py-2.5 rounded-full font-extrabold text-sm">
             ↻ Play Again
           </button>
-          <button id="customize-again-btn" type="button" class="pixel-btn flex-1 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-sm">
+          <button id="customize-again-btn" type="button" class="gui-btn-cream flex-1 py-2.5 rounded-full font-extrabold text-sm">
             🏠 Home
           </button>
         </div>
@@ -734,92 +750,92 @@
         {
           name: 'Subway Metro',
           icon: '🚇',
-          sky: 0x29b6f6,
-          fog: 0x81d4fa,
-          ground: 0x94a3b8,
-          road: 0xc29b78,
-          roadAlt: 0xb38b67,
-          tie: 0x5c3a21,
+          sky: 0x9bd7f5,
+          fog: 0xdaf0fb,
+          ground: 0xcbd5e1,
+          road: 0xe3ccb2,
+          roadAlt: 0xd8bfa3,
+          tie: 0x9e7d63,
           rail: 0xe2e8f0,
-          wall: 0xc2410c,
-          wallStripe: 0xfacc15,
-          mountain: 0x0284c7,
+          wall: 0xd99b82,
+          wallStripe: 0xfde68a,
+          mountain: 0x93c5fd,
           propType: 'subway_city',
-          propPrimary: 0xef4444,
-          propSecondary: 0xfacc15,
-          gateFrame: 0xef4444
+          propPrimary: 0xfca5a5,
+          propSecondary: 0xfde68a,
+          gateFrame: 0xe58c79
         },
         {
           name: 'Desert Express',
           icon: '🏜️',
-          sky: 0xfb923c,
-          fog: 0xfed7aa,
-          ground: 0xf59e0b,
-          road: 0xd99b52,
-          roadAlt: 0xc88a42,
-          tie: 0x78350f,
-          rail: 0xfef3c7,
-          wall: 0xb45309,
-          wallStripe: 0xfde047,
-          mountain: 0xea580c,
+          sky: 0xfdd5b1,
+          fog: 0xffebd6,
+          ground: 0xf9e2b3,
+          road: 0xe8c79b,
+          roadAlt: 0xddba8c,
+          tie: 0xa67c52,
+          rail: 0xfffbeb,
+          wall: 0xdca57c,
+          wallStripe: 0xfef08a,
+          mountain: 0xf2b591,
           propType: 'cactus',
-          propPrimary: 0x16a34a,
-          propSecondary: 0xf59e0b,
-          gateFrame: 0xea580c
+          propPrimary: 0x86c998,
+          propSecondary: 0xfcd34d,
+          gateFrame: 0xe09f6d
         },
         {
           name: 'Arctic Tracks',
           icon: '❄️',
-          sky: 0x38bdf8,
-          fog: 0xe0f2fe,
-          ground: 0xf8fafc,
-          road: 0xbae6fd,
-          roadAlt: 0x93c5fd,
-          tie: 0x334155,
+          sky: 0xbde0fe,
+          fog: 0xedf6ff,
+          ground: 0xf4f8fc,
+          road: 0xdbeafe,
+          roadAlt: 0xcce3fd,
+          tie: 0x8fa3ba,
           rail: 0xffffff,
-          wall: 0x0284c7,
-          wallStripe: 0x7dd3fc,
-          mountain: 0x60a5fa,
+          wall: 0x93c5fd,
+          wallStripe: 0xe0f2fe,
+          mountain: 0xa5c8f0,
           propType: 'pine',
-          propPrimary: 0x0d9488,
+          propPrimary: 0x6cb8b0,
           propSecondary: 0xffffff,
-          gateFrame: 0x0ea5e9
+          gateFrame: 0x7db8e8
         },
         {
-          name: 'Tokyo Neon',
-          icon: '🌆',
-          sky: 0x1e1b4b,
-          fog: 0x312e81,
-          ground: 0x0f172a,
-          road: 0x1e293b,
-          roadAlt: 0x111827,
-          tie: 0x4c1d95,
-          rail: 0x22d3ee,
-          wall: 0x312e81,
-          wallStripe: 0xec4899,
-          mountain: 0x4338ca,
+          name: 'Tokyo Pastel',
+          icon: '🌸',
+          sky: 0xc7c2f0,
+          fog: 0xe8e5fb,
+          ground: 0xdcd7f2,
+          road: 0xc2bfd8,
+          roadAlt: 0xb4b0cc,
+          tie: 0x8d82a8,
+          rail: 0xa5f3fc,
+          wall: 0xb8a3d6,
+          wallStripe: 0xf9a8d4,
+          mountain: 0xa89fd8,
           propType: 'building',
-          propPrimary: 0x3730a3,
-          propSecondary: 0x22d3ee,
-          gateFrame: 0xd946ef
+          propPrimary: 0x9e95d1,
+          propSecondary: 0x99e6f0,
+          gateFrame: 0xf09ec4
         },
         {
           name: 'Starlight Station',
-          icon: '🚀',
-          sky: 0x090d16,
-          fog: 0x1e1b4b,
-          ground: 0x1e1b4b,
-          road: 0x334155,
-          roadAlt: 0x1e293b,
-          tie: 0x1e3a8a,
-          rail: 0x38bdf8,
-          wall: 0x4c1d95,
-          wallStripe: 0x38bdf8,
-          mountain: 0x5b21b6,
+          icon: '✨',
+          sky: 0x8998c9,
+          fog: 0xc7d0ed,
+          ground: 0x9fa8cc,
+          road: 0xadb5d1,
+          roadAlt: 0x9fa8c7,
+          tie: 0x747ea8,
+          rail: 0xbae6fd,
+          wall: 0x9b8ec4,
+          wallStripe: 0xa5f3fc,
+          mountain: 0x847db5,
           propType: 'crystal',
-          propPrimary: 0x7c3aed,
-          propSecondary: 0x38bdf8,
-          gateFrame: 0x22d3ee
+          propPrimary: 0xb49be6,
+          propSecondary: 0x9de0f7,
+          gateFrame: 0x8fd6f2
         }
       ];
 
@@ -841,125 +857,6 @@
         opMode: 'all', // 'all' | 'add' | 'sub' | 'mul' | 'div'
         speedMode: 'normal' // 'relaxed' | 'normal' | 'fast'
       };
-
-      const SCOREBOARD_KEY = 'math_dash_scoreboard_v2';
-      const CLOUD_URL_KEY = 'math_dash_cloud_sheet_url_v1';
-      // Optional: paste your deployed Google Apps Script Web App URL below before uploading to GitHub
-      const DEFAULT_CLOUD_SCOREBOARD_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
-      let currentRunId = null;
-      let sbFilter = 'all';
-      let cloudEntriesCache = null;
-
-      function normalizeGrade(g) {
-        const str = String(g || '').trim();
-        if (str === '1-2' || str === '3-4' || str === '5-6') return str;
-        // Google Sheets auto-parses "5-6" as May 6 or June 5, "3-4" as Mar 4 or Apr 3, "1-2" as Jan 2 or Feb 1
-        if (/\b(May|Jun)\b/i.test(str) || /2026-0[56]-0[56]/.test(str)) return '5-6';
-        if (/\b(Mar|Apr)\b/i.test(str) || /2026-0[34]-0[34]/.test(str)) return '3-4';
-        if (/\b(Jan|Feb)\b/i.test(str) || /2026-0[12]-0[12]/.test(str)) return '1-2';
-        return '5-6';
-      }
-
-      function getCloudScoreboardUrl() {
-        try {
-          const saved = localStorage.getItem(CLOUD_URL_KEY);
-          if (saved && saved.startsWith('https://')) return saved;
-        } catch (e) {}
-        return DEFAULT_CLOUD_SCOREBOARD_URL;
-      }
-
-      function loadScoreboard() {
-        if (Array.isArray(cloudEntriesCache)) return cloudEntriesCache;
-        try {
-          const raw = localStorage.getItem(SCOREBOARD_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
-          }
-        } catch (e) {}
-        return [];
-      }
-
-      function saveScoreboard(entries) {
-        try {
-          localStorage.setItem(SCOREBOARD_KEY, JSON.stringify(entries.slice(0, 50)));
-        } catch (e) {}
-      }
-
-      async function fetchCloudScoreboard() {
-        const url = getCloudScoreboardUrl();
-        const statusEl = document.getElementById('sb-sync-status');
-        if (!url) {
-          if (statusEl) statusEl.textContent = 'Local';
-          return;
-        }
-        try {
-          if (statusEl) statusEl.textContent = 'Syncing...';
-          const res = await fetch(url);
-          const data = await res.json();
-          if (Array.isArray(data)) {
-            cloudEntriesCache = data.map((d) => ({ ...d, grade: normalizeGrade(d.grade) }));
-            cloudEntriesCache.sort((a, b) => Number(b.score) - Number(a.score) || Number(b.correct) - Number(a.correct));
-            saveScoreboard(cloudEntriesCache);
-            if (statusEl) statusEl.textContent = '☁️ Live Sheet';
-            renderScoreboard();
-          }
-        } catch (e) {
-          if (statusEl) statusEl.textContent = 'Offline (Local)';
-        }
-      }
-
-      async function recordScoreEntry(entry) {
-        const list = loadScoreboard();
-        list.push(entry);
-        list.sort((a, b) => Number(b.score) - Number(a.score) || Number(b.correct) - Number(a.correct));
-        saveScoreboard(list);
-
-        const url = getCloudScoreboardUrl();
-        if (url) {
-          try {
-            await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(entry)
-            });
-            await fetchCloudScoreboard();
-          } catch (e) {}
-        }
-      }
-
-      function renderScoreboard() {
-        const container = document.getElementById('scoreboard-list');
-        if (!container) return;
-        const all = loadScoreboard().map((d) => ({ ...d, grade: normalizeGrade(d.grade) }));
-        const filtered = sbFilter === 'all' ? all : all.filter((item) => item.grade === sbFilter);
-        container.innerHTML = '';
-        if (filtered.length === 0) {
-          container.innerHTML = '<div class="text-xs text-slate-400 text-center py-4">No scores recorded for this grade yet. Be the first!</div>';
-          return;
-        }
-        filtered.slice(0, 15).forEach((item, idx) => {
-          const isMe = item.id === currentRunId;
-          const row = document.createElement('div');
-          row.className = isMe
-            ? 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-amber-400/20 border border-amber-400 text-xs'
-            : 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-white/10 text-xs';
-          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-          row.innerHTML = `
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-extrabold w-6 text-center shrink-0">${medal}</span>
-              <span class="font-bold text-white truncate max-w-[140px] sm:max-w-[200px]">${item.nickname || 'Runner'}</span>
-              ${isMe ? '<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-black shrink-0">YOU</span>' : ''}
-              <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 text-[10px] font-semibold shrink-0">Gr ${normalizeGrade(item.grade)}</span>
-            </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-              <span class="hidden sm:inline text-[10px] text-slate-400">${item.correct} ✓</span>
-              <span class="font-black text-emerald-300">${item.score}</span>
-            </div>
-          `;
-          container.appendChild(row);
-        });
-      }
 
       // ============================================================
       // 3. ROBLOX / MINECRAFT 3D TEXTURES & ARTICULATED CHARACTER BUILDER
@@ -1435,6 +1332,24 @@
         return Math.floor(Math.random() * (max - min + 1)) + min;
       }
 
+      function numberToEnglishWords(n) {
+        const ones = [
+          'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+          'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+          'seventeen', 'eighteen', 'nineteen'
+        ];
+        const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+        if (n < 20) return ones[n];
+        if (n === 100) return 'one hundred';
+        const t = Math.floor(n / 10);
+        const o = n % 10;
+        return o === 0 ? tens[t] : `${tens[t]}-${ones[o]}`;
+      }
+
+      function capitalizeFirst(str) {
+        return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+      }
+
       function generateMathQuestion(opMode, gradeLevel) {
         const allowedOps = (gradeLevel === '1-2' || gradeLevel === '3-4')
           ? ['add', 'sub', 'mul']
@@ -1474,7 +1389,13 @@
           symbol = '÷';
         }
 
-        const text = `${a} ${symbol} ${b} = ?`;
+        // Once in a while (~25% chance), ask simple + or − questions in English words
+        const isWordQuestion = (op === 'add' || op === 'sub') && Math.random() < 0.25;
+        const opWord = op === 'add' ? 'plus' : 'minus';
+        const text = isWordQuestion
+          ? `${capitalizeFirst(numberToEnglishWords(a))} ${opWord} ${numberToEnglishWords(b)} equals ?`
+          : `${a} ${symbol} ${b} = ?`;
+        const shortSolution = `${a} ${symbol} ${b} = ${ans}`;
 
         // Generate 2 unique distractors close to ans
         const wrongSet = new Set();
@@ -1503,7 +1424,7 @@
           else choices[i] = wrongs[wi++];
         }
 
-        return { text, answer: ans, choices, correctLane };
+        return { text, shortSolution, isWordQuestion, answer: ans, choices, correctLane };
       }
 
       // ============================================================
@@ -1605,21 +1526,21 @@
         c.height = 160;
         const ctx = c.getContext('2d');
 
-        // Subway Surfers style bright sign background
-        ctx.fillStyle = '#0f172a';
+        // Soft high-readability slate-teal sign background
+        ctx.fillStyle = '#243447';
         ctx.fillRect(0, 0, 256, 160);
 
-        // Top & bottom red-and-white hazard stripes (Subway barrier style)
+        // Soft coral & warm cream top/bottom barrier stripes
         const stripeW = 28;
         for (let x = -32; x < 288; x += stripeW * 2) {
-          ctx.fillStyle = '#ef4444';
+          ctx.fillStyle = '#eb8d7e';
           ctx.beginPath();
           ctx.moveTo(x, 0); ctx.lineTo(x + stripeW, 0); ctx.lineTo(x + stripeW - 14, 22); ctx.lineTo(x - 14, 22);
           ctx.fill();
           ctx.beginPath();
           ctx.moveTo(x, 138); ctx.lineTo(x + stripeW, 138); ctx.lineTo(x + stripeW - 14, 160); ctx.lineTo(x - 14, 160);
           ctx.fill();
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#fff9ec';
           ctx.beginPath();
           ctx.moveTo(x + stripeW, 0); ctx.lineTo(x + stripeW * 2, 0); ctx.lineTo(x + stripeW * 2 - 14, 22); ctx.lineTo(x + stripeW - 14, 22);
           ctx.fill();
@@ -1628,18 +1549,18 @@
           ctx.fill();
         }
 
-        // Bold yellow border
-        ctx.strokeStyle = '#facc15';
+        // Warm butter-yellow inner border
+        ctx.strokeStyle = '#fde68a';
         ctx.lineWidth = 8;
         ctx.strokeRect(4, 22, 248, 116);
 
-        // High-contrast 3D drop-shadow number
+        // Crisp friendly number with soft shadow
         ctx.font = '900 76px "Inter", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#0284c7';
-        ctx.fillText(String(num), 132, 85);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#5fa8d3';
+        ctx.fillText(String(num), 131, 84);
+        ctx.fillStyle = '#fffdf7';
         ctx.fillText(String(num), 128, 81);
 
         const tex = new THREE.CanvasTexture(c);
@@ -1801,7 +1722,7 @@
             g.add(body, roof, stripe, win);
           } else {
             // Vibrant Cartoon City Building with Billboard & Windows
-            const palette = [0xef4444, 0x3b82f6, 0xf59e0b, 0x10b981, 0x8b5cf6];
+            const palette = [0xf2a19d, 0x93c5fd, 0xfcd38d, 0x86d9b3, 0xc4b5fd];
             const bCol = palette[idx % palette.length];
             const h = 5.5 + (idx % 4) * 2.2;
             const bldg = new THREE.Mesh(
@@ -2038,7 +1959,11 @@
         state.turboUsedThisWave = state.turboActive;
         const q = generateMathQuestion(gameSettings.opMode, gameSettings.gradeLevel);
         state.currentQuestion = q;
-        document.getElementById('question-text').textContent = q.text;
+        const qTextEl = document.getElementById('question-text');
+        qTextEl.textContent = q.text;
+        qTextEl.className = q.isWordQuestion
+          ? 'font-extrabold text-base sm:text-xl md:text-2xl text-white leading-snug tracking-wide'
+          : 'pixel-font text-lg sm:text-2xl md:text-3xl text-white';
 
         const hasClue = state.activeBoost && state.boostCluesLeft > 0;
         const theme = WORLD_THEMES[state.worldIndex];
@@ -2153,7 +2078,7 @@
         document.getElementById('world-banner-title').textContent = `${theme.icon} ${theme.name}`;
         banner.classList.remove('hidden');
         clearTimeout(worldBannerTimer);
-        worldBannerTimer = setTimeout(() => banner.classList.add('hidden'), 2400);
+        worldBannerTimer = setTimeout(() => banner.classList.add('hidden'), 1100);
       }
 
       function updateHUD() {
@@ -2174,6 +2099,38 @@
         document.getElementById('hud-world-icon-mob').textContent = theme.icon;
         document.getElementById('hud-world-name-mob').textContent = theme.name;
         document.getElementById('hud-world-progress-mob').textContent = `${progressInWorld}/20`;
+      }
+
+      let controlsIntroTimer = null;
+      let lastGameOverDateTime = '';
+
+      function showControlsIntro() {
+        const el = document.getElementById('controls-intro');
+        if (!el) return;
+        if (controlsIntroTimer) clearTimeout(controlsIntroTimer);
+        el.classList.remove('hidden', 'opacity-0');
+        el.classList.add('opacity-100');
+        controlsIntroTimer = setTimeout(hideControlsIntro, 3800);
+      }
+
+      function hideControlsIntro() {
+        const el = document.getElementById('controls-intro');
+        if (!el || el.classList.contains('hidden')) return;
+        if (controlsIntroTimer) {
+          clearTimeout(controlsIntroTimer);
+          controlsIntroTimer = null;
+        }
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+        setTimeout(() => {
+          if (el.classList.contains('opacity-0')) el.classList.add('hidden');
+        }, 450);
+      }
+
+      function formatScoreDateTime(d) {
+        const datePart = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const timePart = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+        return `${datePart} • ${timePart}`;
       }
 
       function startNewGame() {
@@ -2220,7 +2177,15 @@
         buildTrackEnvironment();
         spawnNextWave();
         updateHUD();
+        showControlsIntro();
         SoundFX.startBGM();
+      }
+
+      function getScoreVerificationCode(nick, score, correct, grade) {
+        const rawSig = `${String(nick).toUpperCase()}|${score}|${correct}|${grade}`;
+        let hash = 0;
+        for (let i = 0; i < rawSig.length; i++) hash = ((hash << 5) - hash + rawSig.charCodeAt(i)) | 0;
+        return 'MD-' + Math.abs(hash).toString(36).toUpperCase().slice(0, 5);
       }
 
       function triggerGameOver() {
@@ -2229,27 +2194,28 @@
         SoundFX.stopBGM();
         SoundFX.gameOver();
 
+        const nick = avatarConfig.nickname || 'Runner';
         const acc = state.totalAnswered > 0 ? Math.round((state.correctCount / state.totalAnswered) * 100) : 0;
         const bestTheme = WORLD_THEMES[state.furthestWorld];
         const worldLabel = `${bestTheme.icon} ${bestTheme.name}`;
+        const code = getScoreVerificationCode(nick, state.score, state.correctCount, gameSettings.gradeLevel);
 
-        currentRunId = 'run-' + Date.now();
-        recordScoreEntry({
-          id: currentRunId,
-          nickname: avatarConfig.nickname || 'Runner',
-          grade: gameSettings.gradeLevel,
-          score: state.score,
-          correct: state.correctCount,
-          world: worldLabel
-        });
-        renderScoreboard();
-
-        document.getElementById('go-player-line').textContent = `${avatarConfig.nickname} (Grade ${gameSettings.gradeLevel})`;
-        document.getElementById('go-score').textContent = state.score;
+        document.getElementById('go-name').textContent = nick;
+        document.getElementById('go-class').textContent = `Grade ${gameSettings.gradeLevel}`;
+        document.getElementById('go-code').textContent = code;
+        document.getElementById('go-score').textContent = state.score.toLocaleString();
         document.getElementById('go-correct').textContent = state.correctCount;
         document.getElementById('go-accuracy').textContent = `${acc}%`;
         document.getElementById('go-streak').textContent = `${state.bestStreak}🔥`;
+        lastGameOverDateTime = formatScoreDateTime(new Date());
         document.getElementById('go-world').textContent = worldLabel;
+        const dtEl = document.getElementById('go-datetime');
+        if (dtEl) dtEl.textContent = `🕒 ${lastGameOverDateTime}`;
+        hideControlsIntro();
+
+        const fb = document.getElementById('ss-feedback');
+        if (fb) fb.classList.add('hidden');
+        document.getElementById('save-screenshot-label').textContent = 'Save Score Card to Gallery';
         document.getElementById('gameover-modal').classList.remove('hidden');
       }
 
@@ -2258,6 +2224,7 @@
         const next = Math.max(0, Math.min(2, state.lane + dir));
         if (next !== state.lane) {
           state.lane = next;
+          hideControlsIntro();
           SoundFX.move();
         }
       }
@@ -2588,7 +2555,7 @@
                     state.boostCluesLeft--;
                     if (state.boostCluesLeft <= 0) clearPlayerVehicle(); else updateBoostHUD();
                   }
-                  const cleanQ = q.text.replace('= ?', `= ${q.answer}`);
+                  const cleanQ = q.shortSolution || q.text.replace('= ?', `= ${q.answer}`);
                   showToast(`Oops! ${cleanQ}`, false);
                 }
 
@@ -2908,35 +2875,7 @@
         });
       });
 
-      // Cloud Scoreboard Sync Setup
-      document.getElementById('sb-cloud-btn').addEventListener('click', () => {
-        const panel = document.getElementById('sb-cloud-panel');
-        document.getElementById('sb-cloud-url-input').value = getCloudScoreboardUrl();
-        panel.classList.toggle('hidden');
-      });
-      document.getElementById('sb-cloud-save-btn').addEventListener('click', () => {
-        const val = document.getElementById('sb-cloud-url-input').value.trim();
-        try {
-          if (val && val.startsWith('https://')) localStorage.setItem(CLOUD_URL_KEY, val);
-          else localStorage.removeItem(CLOUD_URL_KEY);
-        } catch (e) {}
-        cloudEntriesCache = null;
-        document.getElementById('sb-cloud-panel').classList.add('hidden');
-        fetchCloudScoreboard();
-      });
 
-      // Scoreboard Grade Filter Buttons
-      document.querySelectorAll('.sb-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          sbFilter = btn.dataset.sbFilter;
-          document.querySelectorAll('.sb-filter-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'sb-filter-btn px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-slate-950'
-              : 'sb-filter-btn px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300';
-          });
-          renderScoreboard();
-        });
-      });
 
       // Speed Buttons
       document.querySelectorAll('.speed-btn').forEach((btn) => {
@@ -2963,6 +2902,194 @@
       document.getElementById('start-game-btn').addEventListener('click', startNewGame);
       document.getElementById('play-again-btn').addEventListener('click', startNewGame);
 
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function generateScoreCardCanvas() {
+        const nick = avatarConfig.nickname || 'Runner';
+        const gradeText = `Grade ${gameSettings.gradeLevel}`;
+        const acc = state.totalAnswered > 0 ? Math.round((state.correctCount / state.totalAnswered) * 100) : 0;
+        const bestTheme = WORLD_THEMES[state.furthestWorld];
+        const code = getScoreVerificationCode(nick, state.score, state.correctCount, gameSettings.gradeLevel);
+        const nowStr = lastGameOverDateTime || formatScoreDateTime(new Date());
+
+        const c = document.createElement('canvas');
+        c.width = 720;
+        c.height = 900;
+        const ctx = c.getContext('2d');
+
+        // Soft pastel meadow background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, 900);
+        bgGrad.addColorStop(0, '#a8dbf8');
+        bgGrad.addColorStop(0.55, '#e8f5ff');
+        bgGrad.addColorStop(1, '#c9f0c4');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 720, 900);
+
+        // Cream Score Card Panel
+        drawRoundedRect(ctx, 56, 78, 608, 744, 42);
+        ctx.fillStyle = '#fff9df';
+        ctx.fill();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Green Ribbon Header
+        drawRoundedRect(ctx, 200, 48, 320, 64, 32);
+        const ribGrad = ctx.createLinearGradient(0, 48, 0, 112);
+        ribGrad.addColorStop(0, '#98ef52');
+        ribGrad.addColorStop(1, '#5ec423');
+        ctx.fillStyle = ribGrad;
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 28px "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('MATH DASH SCORE', 360, 81);
+
+        // Trophy Emoji
+        ctx.font = '68px sans-serif';
+        ctx.fillText('🏆', 360, 182);
+
+        // Student Name
+        ctx.fillStyle = '#5c3d14';
+        ctx.font = '900 48px "Inter", sans-serif';
+        ctx.fillText(nick, 360, 260);
+
+        // Class / Grade Pill
+        drawRoundedRect(ctx, 240, 294, 240, 48, 24);
+        ctx.fillStyle = '#dbeafe';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#93c5fd';
+        ctx.stroke();
+        ctx.fillStyle = '#1e40af';
+        ctx.font = '800 24px "Inter", sans-serif';
+        ctx.fillText(gradeText, 360, 319);
+
+        // Highlight Score Box
+        drawRoundedRect(ctx, 108, 378, 504, 152, 30);
+        const scoreGrad = ctx.createLinearGradient(108, 378, 612, 530);
+        scoreGrad.addColorStop(0, '#34d399');
+        scoreGrad.addColorStop(1, '#14b8a6');
+        ctx.fillStyle = scoreGrad;
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = '800 22px "Inter", sans-serif';
+        ctx.fillText('FINAL SCORE', 360, 418);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 68px "Inter", sans-serif';
+        ctx.fillText(state.score.toLocaleString(), 360, 482);
+
+        // 3 Stat Tiles
+        const stats = [
+          { label: 'CORRECT', val: String(state.correctCount), color: '#047857' },
+          { label: 'ACCURACY', val: `${acc}%`, color: '#0369a1' },
+          { label: 'STREAK', val: `${state.bestStreak}`, color: '#b45309' }
+        ];
+        stats.forEach((st, i) => {
+          const sx = 108 + i * 174;
+          drawRoundedRect(ctx, sx, 562, 156, 108, 22);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#fde68a';
+          ctx.stroke();
+
+          ctx.fillStyle = '#92400e';
+          ctx.font = '700 16px "Inter", sans-serif';
+          ctx.fillText(st.label, sx + 78, 594);
+          ctx.fillStyle = st.color;
+          ctx.font = '900 38px "Inter", sans-serif';
+          ctx.fillText(st.val, sx + 78, 638);
+        });
+
+        // Furthest World
+        drawRoundedRect(ctx, 130, 696, 460, 48, 24);
+        ctx.fillStyle = '#fef3c7';
+        ctx.fill();
+        ctx.fillStyle = '#78350f';
+        ctx.font = '700 21px "Inter", sans-serif';
+        ctx.fillText(`World Reached: ${bestTheme.name}`, 360, 721);
+
+        // Footer Verification Code & Date
+        ctx.fillStyle = '#92400e';
+        ctx.font = '700 19px "Inter", sans-serif';
+        ctx.font = '700 18px "Inter", sans-serif';
+        ctx.fillText(`${nowStr}   |   Code: ${code}`, 360, 786);
+
+        return c;
+      }
+
+      document.getElementById('save-screenshot-btn').addEventListener('click', async () => {
+        const labelEl = document.getElementById('save-screenshot-label');
+        const fbEl = document.getElementById('ss-feedback');
+        const safeName = (avatarConfig.nickname || 'Runner').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const filename = `MathDash_${safeName}_${state.score}.png`;
+
+        labelEl.textContent = 'Creating Image...';
+        try {
+          const cardCanvas = generateScoreCardCanvas();
+          const blob = await new Promise((resolve) => cardCanvas.toBlob(resolve, 'image/png'));
+          if (!blob) throw new Error('Unable to export PNG');
+
+          // On phones/tablets supporting file share, open native Share Sheet (includes "Save Image" to Gallery/Photos)
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: 'Math Dash Score Card',
+              text: `${avatarConfig.nickname} (Grade ${gameSettings.gradeLevel}) scored ${state.score}!`
+            });
+            labelEl.textContent = '✅ Ready! Save to Gallery';
+            fbEl.textContent = 'Choose "Save Image" or "Photos" to keep it in your gallery.';
+            fbEl.classList.remove('hidden');
+            return;
+          }
+
+          // Fallback: Direct PNG download to device
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          labelEl.textContent = '✅ Score Card Saved!';
+          fbEl.textContent = `Downloaded ${filename} to your device.`;
+          fbEl.classList.remove('hidden');
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            labelEl.textContent = 'Save Score Card to Gallery';
+          } else {
+            labelEl.textContent = 'Save Score Card to Gallery';
+            fbEl.textContent = 'Could not save automatically—take a quick device screenshot instead.';
+            fbEl.classList.remove('hidden');
+          }
+        }
+      });
+
       function togglePause() {
         if (!state.running || state.gameOver) return;
         state.paused = !state.paused;
@@ -2979,15 +3106,18 @@
         SoundFX.stopBGM();
         document.getElementById('pause-modal').classList.add('hidden');
         document.getElementById('gameover-modal').classList.add('hidden');
+        hideControlsIntro();
         document.getElementById('game-screen').classList.add('hidden');
         document.getElementById('setup-screen').classList.remove('hidden');
         resizePreview();
       }
+      document.getElementById('controls-intro').addEventListener('click', hideControlsIntro);
       document.getElementById('quit-to-setup-btn').addEventListener('click', returnToSetup);
       document.getElementById('customize-again-btn').addEventListener('click', returnToSetup);
 
       function setTurbo(active) {
         if (!state.running || state.paused || state.gameOver) active = false;
+        if (active) hideControlsIntro();
         if (active && !state.turboActive) {
           SoundFX.turbo();
         }
